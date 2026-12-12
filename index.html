@@ -1,0 +1,1482 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaundryGo — Laundry Made Easy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --orange: #18345f;
+  --orange-dark: #102747;
+  --cream: #f3f6fb;
+  --pink: #e8eef7;
+  --ink: #17263f;
+  --muted: #85858c;
+  --white: #fff;
+  --border: #e1e7f0;
+  --green: #3b9d72;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 15px #00000008;
+}
+
+.topbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 17px 24px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--orange);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.logo span {
+  color: var(--ink);
+}
+
+.search-box {
+  display: flex;
+  flex: 1;
+  background: #f3f6fb;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  padding: 10px;
+  min-width: 0;
+}
+
+.search-box button {
+  border: none;
+  background: var(--orange);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav-btn {
+  border: none;
+  background: none;
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.cart-badge {
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 0 24px;
+  margin: auto;
+}
+
+main {
+  min-height: 70vh;
+}
+
+.page {
+  display: none;
+  padding-top: 25px;
+  padding-bottom: 60px;
+}
+
+.page.active {
+  display: block;
+}
+
+/* HOME */
+
+.hero {
+  background: linear-gradient(115deg,#e8eef7,#f3f6fb 60%,#ffffff);
+  border-radius: 22px;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  overflow: hidden;
+}
+
+.hero-text {
+  max-width: 540px;
+}
+
+.eyebrow {
+  color: var(--orange-dark);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: clamp(30px,4vw,48px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  color: #777;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.primary-btn {
+  border: none;
+  background: var(--orange);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.primary-btn:hover {
+  background: var(--orange-dark);
+}
+
+.hero-art {
+  width: 260px;
+  height: 220px;
+  border-radius: 40% 60% 55% 45%;
+  background: #dce6f3;
+  display: grid;
+  place-items: center;
+  font-size: 110px;
+  flex-shrink: 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 35px 0 18px;
+  gap: 12px;
+}
+
+.section-head h2 {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: 22px;
+}
+
+.section-head small {
+  color: var(--muted);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 15px;
+}
+
+.category {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 15px;
+  padding: 18px 10px;
+  text-align: center;
+  transition: .2s;
+  color: var(--ink);
+}
+
+.category:hover,
+.category.selected {
+  background: var(--cream);
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+
+.category .emoji {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.category strong {
+  font-size: 13px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.filter {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 20px;
+  padding: 9px 16px;
+  color: #666;
+  font-size: 13px;
+}
+
+.filter.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.store-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s;
+  background: white;
+  cursor: pointer;
+}
+
+.store-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #18345f18;
+}
+
+.store-cover {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: var(--pink);
+}
+
+.store-info {
+  padding: 17px;
+}
+
+.store-info h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.rating {
+  color: #e5a52f;
+  font-size: 13px;
+}
+
+.store-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  margin-top: 13px;
+}
+
+.price {
+  color: var(--orange-dark);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.price small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.tag {
+  background: #eaf6ef;
+  color: var(--green);
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.open-btn {
+  border: none;
+  color: white;
+  background: var(--orange);
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.empty {
+  padding: 35px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+
+/* STORE DETAIL */
+
+.back-btn {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.store-banner {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.store-banner img {
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+}
+
+.store-description {
+  padding: 30px;
+}
+
+.store-description h1 {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.store-description p {
+  color: #777;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.service {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.service h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.service button {
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  background: white;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-weight: 700;
+}
+
+.service button:hover {
+  background: var(--orange);
+  color: white;
+}
+
+/* ORDER */
+
+.order-box {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #00000006;
+}
+
+.order-box h2 {
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  margin-bottom: 20px;
+}
+
+.order-summary {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 13px;
+  display: block;
+  margin: 16px 0 8px;
+}
+
+select, .field {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: white;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.quantity button {
+  width: 37px;
+  height: 37px;
+  border: none;
+  background: var(--pink);
+  color: var(--orange-dark);
+  border-radius: 9px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.total-row {
+  border-top: 1px dashed #ddd;
+  margin-top: 22px;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-row strong {
+  font-size: 22px;
+  color: var(--orange-dark);
+}
+
+.full-btn {
+  width: 100%;
+  border: none;
+  background: var(--orange);
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+/* CART & CHECKOUT */
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.checkout-form {
+  max-width: 650px;
+  margin: 25px auto;
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 16px;
+}
+
+.checkout-form h2 {
+  margin-bottom: 15px;
+}
+
+footer {
+  background: #102747;
+  color: white;
+  padding: 40px 24px;
+  text-align: center;
+  line-height: 2;
+}
+
+footer p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  .store-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero {
+    padding: 30px;
+  }
+
+  .hero-art {
+    width: 180px;
+    height: 180px;
+    font-size: 75px;
+  }
+}
+
+@media(max-width:600px) {
+  .topbar {
+    padding: 13px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .search-box {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+
+  .nav-btn {
+    font-size: 12px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .categories {
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+  }
+
+  .category {
+    padding: 13px 5px;
+  }
+
+  .store-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .store-cover {
+    height: 120px;
+  }
+
+  .store-info {
+    padding: 11px;
+  }
+
+  .store-info h3 {
+    font-size: 13px;
+  }
+
+  .store-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .open-btn {
+    width: 100%;
+  }
+
+  .store-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .store-banner img {
+    height: 190px;
+    min-height: 0;
+  }
+
+  .store-description {
+    padding: 20px;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+
+  .order-box, .checkout-form {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+
+    <div class="logo" onclick="goHome()">
+      🧺 Laundry<span>Go.</span>
+    </div>
+
+    <div class="search-box">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Cari toko laundry favoritmu..."
+        oninput="searchStores()"
+      >
+      <button onclick="searchStores()">Cari</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="goHome()">Home</button>
+      <button class="nav-btn" onclick="showPage('cart')">
+        🛒 <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+<section class="page active" id="home">
+
+  <div class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">YOUR DAILY LAUNDRY PARTNER ✦</div>
+      <h1>Baju bersih,<br>hidup jadi <span>lebih easy.</span></h1>
+      <p>
+        Temukan laundry terbaik di sekitarmu.
+        Bandingkan harga, pilih layanan, dan
+        pesan laundry hanya dalam beberapa klik.
+      </p>
+      <button class="primary-btn"
+        onclick="document.getElementById('storeSection').scrollIntoView({behavior:'smooth'})">
+        Explore Laundry →
+      </button>
+    </div>
+
+    <div class="hero-art">🧺</div>
+  </div>
+
+  <div class="section-head">
+    <h2>Explore Categories ✨</h2>
+    <small>Pilih sesuai kebutuhanmu</small>
+  </div>
+
+  <div class="categories">
+    <button class="category selected" onclick="filterCategory('Semua',this)">
+      <div class="emoji">🫧</div>
+      <strong>Semua</strong>
+    </button>
+
+    <button class="category" onclick="filterCategory('Reguler',this)">
+      <div class="emoji">👕</div>
+      <strong>Reguler</strong>
+    </button>
+
+    <button class="category" onclick="filterCategory('Express',this)">
+      <div class="emoji">⚡</div>
+      <strong>Express</strong>
+    </button>
+
+    <button class="category" onclick="filterCategory('Sepatu',this)">
+      <div class="emoji">👟</div>
+      <strong>Shoes Care</strong>
+    </button>
+
+    <button class="category" onclick="filterCategory('Premium',this)">
+      <div class="emoji">✨</div>
+      <strong>Premium</strong>
+    </button>
+  </div>
+
+  <div id="storeSection">
+
+    <div class="section-head">
+      <div>
+        <h2>Find Your Laundry 🧺</h2>
+        <small>Temukan tempat laundry favoritmu</small>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter active" onclick="sortStores('recommended',this)">Rekomendasi</button>
+      <button class="filter" onclick="sortStores('cheap',this)">Harga termurah</button>
+      <button class="filter" onclick="sortStores('rating',this)">Rating tertinggi</button>
+    </div>
+
+    <div class="store-grid" id="storeGrid"></div>
+
+  </div>
+</section>
+
+<!-- DETAIL STORE PAGE -->
+<section class="page" id="detail">
+
+  <button class="back-btn" onclick="goHome()">← Kembali ke beranda</button>
+
+  <div id="detailContent"></div>
+
+</section>
+
+<!-- ORDER PAGE -->
+<section class="page" id="order">
+
+  <button class="back-btn" onclick="showPage('detail')">
+    ← Kembali ke toko
+  </button>
+
+  <div class="order-box">
+
+    <div class="eyebrow">CUSTOM YOUR ORDER ✦</div>
+    <h2>Atur pesananmu 🧺</h2>
+
+    <div class="order-summary" id="orderStore"></div>
+
+    <label class="form-label">Pilih layanan</label>
+    <select id="serviceSelect" onchange="updateTotal()"></select>
+
+    <label class="form-label">Berapa kilogram bajumu?</label>
+
+    <div class="quantity">
+      <button onclick="changeQty(-1)">−</button>
+      <strong id="qty">2 KG</strong>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+
+    <label class="form-label">Catatan untuk toko (opsional)</label>
+    <input class="field" id="orderNote"
+      placeholder="Contoh: pisahkan pakaian putih">
+
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong id="orderTotal">Rp0</strong>
+    </div>
+
+    <button class="full-btn" onclick="addToCart()">
+      + Tambahkan ke keranjang
+    </button>
+
+  </div>
+</section>
+
+<!-- CART PAGE -->
+<section class="page" id="cart">
+
+  <button class="back-btn" onclick="goHome()">← Kembali belanja</button>
+
+  <div class="order-box">
+    <div class="eyebrow">YOUR SHOPPING BAG ✦</div>
+    <h2>Keranjangku 🛒</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total-row">
+      <span>Total pembayaran</span>
+      <strong id="cartTotal">Rp0</strong>
+    </div>
+
+    <button class="full-btn" onclick="goCheckout()">
+      Lanjut ke checkout →
+    </button>
+  </div>
+
+</section>
+
+<!-- CHECKOUT PAGE -->
+<section class="page" id="checkout">
+
+  <button class="back-btn" onclick="showPage('cart')">
+    ← Kembali ke keranjang
+  </button>
+
+  <div class="checkout-form">
+
+    <div class="eyebrow">ALMOST THERE ✦</div>
+    <h2>Checkout Pesanan</h2>
+
+    <label class="form-label">Nama lengkap</label>
+    <input class="field" id="customerName" placeholder="Nama kamu">
+
+    <label class="form-label">Nomor HP</label>
+    <input class="field" id="customerPhone"
+      type="tel" placeholder="08xxxxxxxxxx">
+
+    <label class="form-label">Alamat penjemputan</label>
+    <textarea class="field" id="customerAddress"
+      rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+
+    <label class="form-label">Metode pengantaran</label>
+    <select id="delivery">
+      <option value="Ambil sendiri">Antar sendiri ke toko</option>
+      <option value="Jemput">Minta penjemputan</option>
+    </select>
+
+    <div class="order-summary" style="margin-top:20px">
+      <strong>Ringkasan pesanan</strong>
+      <div id="checkoutSummary"></div>
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="checkoutTotal">Rp0</strong>
+      </div>
+    </div>
+
+    <button class="full-btn" onclick="placeOrder()">
+      Buat pesanan
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SUCCESS PAGE -->
+<section class="page" id="success">
+  <div class="order-box" style="text-align:center;margin-top:70px">
+    <div style="font-size:65px">🎉</div>
+    <h2>Pesanan berhasil dibuat!</h2>
+    <p style="color:#888;line-height:1.8">
+      Terima kasih telah menggunakan LaundryGo.
+      Pesanan demo kamu berhasil diproses di halaman ini.
+    </p>
+    <div class="order-summary" id="successInfo"></div>
+    <button class="full-btn" onclick="goHome()">Kembali ke beranda</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🧺 LaundryGo.</h2>
+  <p>Clean clothes, happy days.</p>
+  <p>Marketplace laundry untuk kehidupan yang lebih praktis.</p>
+  <p>© 2026 LaundryGo. All rights reserved.</p>
+</footer>
+
+<script>
+
+// DATA TOKO DEMO
+
+const stores = [
+  {
+    id:1,
+    name:"Fresh & Fold Laundry",
+    location:"Kedaton, Bandar Lampung",
+    rating:4.9,
+    reviews:128,
+    price:7000,
+    category:"Reguler",
+    badge:"Best Seller",
+    image:"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=800",
+    description:"Fresh & Fold hadir untuk membantu pakaianmu tetap bersih, wangi, dan nyaman dipakai. Menggunakan proses pencucian yang memperhatikan jenis kain serta kualitas deterjen.",
+    address:"Jl. Teuku Umar, Kedaton, Bandar Lampung",
+    hours:"08.00 - 21.00",
+    services:[
+      {name:"Cuci Kering",price:7000,unit:"kg",duration:"2-3 hari"},
+      {name:"Cuci + Setrika",price:9000,unit:"kg",duration:"2-3 hari"},
+      {name:"Express 24 Jam",price:15000,unit:"kg",duration:"24 jam"},
+      {name:"Cuci Bed Cover",price:25000,unit:"pcs",duration:"2-3 hari"}
+    ]
+  },
+  {
+    id:2,
+    name:"Bubble Wash Studio",
+    location:"Sukarame, Bandar Lampung",
+    rating:4.8,
+    reviews:96,
+    price:8000,
+    category:"Express",
+    badge:"Popular",
+    image:"https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=800",
+    description:"Laundry modern dengan pelayanan ramah dan proses praktis. Cocok untuk kamu yang memiliki aktivitas padat setiap hari.",
+    address:"Jl. Endro Suratmin, Sukarame",
+    hours:"07.00 - 22.00",
+    services:[
+      {name:"Cuci Kering",price:8000,unit:"kg",duration:"2 hari"},
+      {name:"Cuci + Setrika",price:10000,unit:"kg",duration:"2 hari"},
+      {name:"Express 24 Jam",price:16000,unit:"kg",duration:"24 jam"},
+      {name:"Express 6 Jam",price:22000,unit:"kg",duration:"6 jam"}
+    ]
+  },
+  {
+    id:3,
+    name:"Cloud Nine Laundry",
+    location:"Rajabasa, Bandar Lampung",
+    rating:4.9,
+    reviews:210,
+    price:6000,
+    category:"Reguler",
+    badge:"Best Price",
+    image:"https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=800",
+    description:"Layanan laundry dengan harga bersahabat dan hasil cucian yang bersih. Pilihan praktis untuk kebutuhan harian mahasiswa dan keluarga.",
+    address:"Jl. Z.A. Pagar Alam, Rajabasa",
+    hours:"08.00 - 20.00",
+    services:[
+      {name:"Cuci Kering",price:6000,unit:"kg",duration:"3 hari"},
+      {name:"Cuci + Setrika",price:8000,unit:"kg",duration:"3 hari"},
+      {name:"Express 24 Jam",price:14000,unit:"kg",duration:"24 jam"},
+      {name:"Cuci Selimut",price:18000,unit:"pcs",duration:"2 hari"}
+    ]
+  },
+  {
+    id:4,
+    name:"The Laundry Club",
+    location:"Enggal, Bandar Lampung",
+    rating:4.7,
+    reviews:75,
+    price:10000,
+    category:"Premium",
+    badge:"Premium",
+    image:"https://images.unsplash.com/photo-1521656693074-0ef32e80a5d5?w=800",
+    description:"Premium laundry care untuk pakaian kesayanganmu. Mengutamakan perhatian pada kebersihan, aroma, dan perawatan kain.",
+    address:"Jl. Raden Intan, Enggal",
+    hours:"09.00 - 21.00",
+    services:[
+      {name:"Cuci Kering",price:10000,unit:"kg",duration:"2 hari"},
+      {name:"Cuci + Setrika",price:12000,unit:"kg",duration:"2 hari"},
+      {name:"Premium Care",price:18000,unit:"kg",duration:"2 hari"},
+      {name:"Express 24 Jam",price:20000,unit:"kg",duration:"24 jam"}
+    ]
+  },
+  {
+    id:5,
+    name:"Sneaker Spa",
+    location:"Kedaton, Bandar Lampung",
+    rating:4.9,
+    reviews:154,
+    price:25000,
+    category:"Sepatu",
+    badge:"Shoes Care",
+    image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800",
+    description:"Perawatan sepatu untuk membantu menjaga kebersihan dan tampilan sneakers kesayanganmu. Tersedia pilihan perawatan sesuai jenis sepatu.",
+    address:"Jl. Sultan Agung, Kedaton",
+    hours:"10.00 - 20.00",
+    services:[
+      {name:"Basic Shoes Cleaning",price:25000,unit:"pasang",duration:"2 hari"},
+      {name:"Deep Cleaning",price:40000,unit:"pasang",duration:"3 hari"},
+      {name:"Premium Treatment",price:55000,unit:"pasang",duration:"3 hari"}
+    ]
+  },
+  {
+    id:6,
+    name:"Sunny Day Laundry",
+    location:"Kemiling, Bandar Lampung",
+    rating:4.8,
+    reviews:89,
+    price:7500,
+    category:"Reguler",
+    badge:"Favorite",
+    image:"https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800",
+    description:"Laundry nyaman dengan pilihan layanan yang fleksibel. Membantu kamu menghemat waktu tanpa mengabaikan kebersihan pakaian.",
+    address:"Jl. Teuku Cik Ditiro, Kemiling",
+    hours:"08.00 - 21.00",
+    services:[
+      {name:"Cuci Kering",price:7500,unit:"kg",duration:"2-3 hari"},
+      {name:"Cuci + Setrika",price:9500,unit:"kg",duration:"2-3 hari"},
+      {name:"Express 24 Jam",price:16000,unit:"kg",duration:"24 jam"}
+    ]
+  }
+];
+
+let currentStore = null;
+let currentService = null;
+let quantity = 2;
+let cart = [];
+let currentCategory = "Semua";
+
+// FORMAT RUPIAH
+
+function rupiah(number) {
+  return "Rp" + number.toLocaleString("id-ID");
+}
+
+// NAVIGASI HALAMAN
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id==="cart") renderCart();
+  if(id==="checkout") renderCheckout();
+}
+
+// BERANDA
+
+function goHome() {
+  showPage("home");
+}
+
+// TAMPILKAN TOKO
+
+function renderStores(data=stores) {
+  const grid = document.getElementById("storeGrid");
+  grid.innerHTML = "";
+
+  if(data.length===0) {
+    grid.innerHTML =
+      '<div class="empty">😔 Toko tidak ditemukan. Coba kata kunci lain.</div>';
+    return;
+  }
+
+  data.forEach(store => {
+    grid.innerHTML += `
+      <div class="store-card" onclick="openStore(${store.id})">
+
+        <img class="store-cover"
+          src="${store.image}"
+          alt="${store.name}"
+          loading="lazy">
+
+        <div class="store-info">
+
+          <span class="tag">${store.badge}</span>
+
+          <h3 style="margin-top:10px">${store.name}</h3>
+
+          <div class="location">📍 ${store.location}</div>
+
+          <div class="rating">
+            ⭐ ${store.rating}
+            <span style="color:#aaa">(${store.reviews} ulasan)</span>
+          </div>
+
+          <div class="store-bottom">
+            <div class="price">
+              ${rupiah(store.price)}
+              <small>/kg mulai</small>
+            </div>
+
+            <button class="open-btn">Kunjungi →</button>
+          </div>
+
+        </div>
+      </div>
+    `;
+  });
+}
+
+// PENCARIAN
+
+function searchStores() {
+  const keyword = document.getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const result = stores.filter(store =>
+    store.name.toLowerCase().includes(keyword) ||
+    store.location.toLowerCase().includes(keyword) ||
+    store.category.toLowerCase().includes(keyword)
+  );
+
+  renderStores(result);
+}
+
+// FILTER KATEGORI
+
+function filterCategory(category,button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(item =>
+    item.classList.remove("selected")
+  );
+
+  button.classList.add("selected");
+
+  const result = category==="Semua"
+    ? stores
+    : stores.filter(store=>store.category===category);
+
+  renderStores(result);
+}
+
+// SORTIR TOKO
+
+function sortStores(type,button) {
+  document.querySelectorAll(".filter").forEach(item=>
+    item.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  let result = [...stores];
+
+  if(type==="cheap") {
+    result.sort((a,b)=>a.price-b.price);
+  }
+
+  if(type==="rating") {
+    result.sort((a,b)=>b.rating-a.rating);
+  }
+
+  renderStores(result);
+}
+
+// DETAIL TOKO
+
+function openStore(id) {
+  currentStore = stores.find(store=>store.id===id);
+
+  const store = currentStore;
+
+  let serviceHTML = store.services.map((service,index)=>`
+    <div class="service">
+      <div>
+        <h3>${service.name}</h3>
+        <p>⏱ Estimasi: ${service.duration}</p>
+        <div class="price" style="margin-top:9px">
+          ${rupiah(service.price)}
+          <small>/${service.unit}</small>
+        </div>
+      </div>
+
+      <button onclick="startOrder(${index})">
+        Pilih
+      </button>
+    </div>
+  `).join("");
+
+  document.getElementById("detailContent").innerHTML = `
+    <div class="store-banner">
+
+      <img src="${store.image}" alt="${store.name}">
+
+      <div class="store-description">
+
+        <span class="tag">${store.badge}</span>
+
+        <h1 style="margin-top:12px">${store.name}</h1>
+
+        <div class="rating">
+          ⭐ ${store.rating}
+          (${store.reviews} ulasan)
+        </div>
+
+        <p style="margin-top:15px">
+          ${store.description}
+        </p>
+
+        <div class="meta">
+          <span>📍 ${store.location}</span>
+          <span>🕒 ${store.hours}</span>
+        </div>
+
+        <p style="margin-top:15px">
+          <strong>Alamat:</strong> ${store.address}
+        </p>
+
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Tentang toko</h2>
+    </div>
+
+    <p style="color:#777;line-height:1.8">
+      ${store.description}
+    </p>
+
+    <div class="section-head">
+      <h2>Pilih layanan laundry 🫧</h2>
+      <small>Harga dan estimasi pengerjaan</small>
+    </div>
+
+    <div class="service-list">
+      ${serviceHTML}
+    </div>
+  `;
+
+  showPage("detail");
+}
+
+// MEMULAI PESANAN
+
+function startOrder(index) {
+  currentService = currentStore.services[index];
+  quantity = 2;
+
+  document.getElementById("orderStore").innerHTML = `
+    <strong>${currentStore.name}</strong>
+    <p style="font-size:13px;color:#777;margin-top:5px">
+      ${currentService.name} · ${currentService.duration}
+    </p>
+  `;
+
+  document.getElementById("serviceSelect").innerHTML =
+    currentStore.services.map((service,i)=>`
+      <option value="${i}" ${i===index?"selected":""}>
+        ${service.name} — ${rupiah(service.price)}/${service.unit}
+      </option>
+    `).join("");
+
+  document.getElementById("orderNote").value="";
+
+  updateServiceFromSelect();
+  showPage("order");
+}
+
+// UPDATE LAYANAN
+
+function updateServiceFromSelect() {
+  const index = Number(document.getElementById("serviceSelect").value);
+  currentService = currentStore.services[index];
+  updateTotal();
+}
+
+document.getElementById("serviceSelect").addEventListener(
+  "change",updateServiceFromSelect
+);
+
+// JUMLAH
+
+function changeQty(amount) {
+  quantity = Math.max(1,quantity+amount);
+  document.getElementById("qty").innerText = quantity + " " +
+    (currentService.unit==="kg"?"KG":currentService.unit.toUpperCase());
+
+  updateTotal();
+}
+
+// HITUNG TOTAL
+
+function updateTotal() {
+  const total = currentService.price * quantity;
+  document.getElementById("orderTotal").innerText = rupiah(total);
+  document.getElementById("qty").innerText = quantity + " " +
+    (currentService.unit==="kg"?"KG":currentService.unit.toUpperCase());
+}
+
+// TAMBAH KERANJANG
+
+function addToCart() {
+  cart.push({
+    store:currentStore.name,
+    service:currentService.name,
+    price:currentService.price,
+    qty:quantity,
+    unit:currentService.unit,
+    note:document.getElementById("orderNote").value,
+    total:currentService.price*quantity
+  });
+
+  updateCartCount();
+
+  alert("Pesanan berhasil dimasukkan ke keranjang!");
+  showPage("cart");
+}
+
+// JUMLAH KERANJANG
+
+function updateCartCount() {
+  document.getElementById("cartCount").innerText=cart.length;
+}
+
+// TAMPILKAN KERANJANG
+
+function renderCart() {
+  const area = document.getElementById("cartItems");
+  const total = cart.reduce((sum,item)=>sum+item.total,0);
+
+  if(cart.length===0) {
+    area.innerHTML = `
+      <div class="empty">
+        🛒<h3>Keranjang masih kosong</h3>
+        <p>Yuk cari laundry favoritmu!</p>
+      </div>
+    `;
+  } else {
+    area.innerHTML=cart.map((item,index)=>`
+      <div class="cart-item">
+        <div>
+          <strong>${item.store}</strong>
+          <small>${item.service}</small>
+          <small>${item.qty} ${item.unit} × ${rupiah(item.price)}</small>
+          <small>${item.note ? "Catatan: "+item.note : ""}</small>
+          <strong style="color:var(--orange)">
+            ${rupiah(item.total)}
+          </strong>
+        </div>
+
+        <button onclick="removeCart(${index})"
+          style="border:0;background:#fff0ed;color:#e65e3d;padding:9px;border-radius:8px">
+          Hapus
+        </button>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("cartTotal").innerText=rupiah(total);
+}
+
+function removeCart(index) {
+  cart.splice(index,1);
+  updateCartCount();
+  renderCart();
+}
+
+// CHECKOUT
+
+function goCheckout() {
+  if(cart.length===0) {
+    alert("Keranjang kamu masih kosong!");
+    return;
+  }
+
+  showPage("checkout");
+}
+
+function renderCheckout() {
+  const summary = document.getElementById("checkoutSummary");
+
+  summary.innerHTML=cart.map(item=>`
+    <p style="margin-top:10px;font-size:13px">
+      ${item.store} — ${item.service}
+      (${item.qty} ${item.unit})
+      <strong style="float:right">${rupiah(item.total)}</strong>
+    </p>
+  `).join("");
+
+  const total=cart.reduce((sum,item)=>sum+item.total,0);
+  document.getElementById("checkoutTotal").innerText=rupiah(total);
+}
+
+// BUAT PESANAN
+
+function placeOrder() {
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+
+  if(!name||!phone||!address) {
+    alert("Mohon lengkapi nama, nomor HP, dan alamat!");
+    return;
+  }
+
+  const total=cart.reduce((sum,item)=>sum+item.total,0);
+
+  document.getElementById("successInfo").innerHTML=`
+    <p><strong>Nama:</strong> ${escapeHTML(name)}</p>
+    <p><strong>Nomor HP:</strong> ${escapeHTML(phone)}</p>
+    <p><strong>Pengantaran:</strong>
+      ${escapeHTML(document.getElementById("delivery").value)}
+    </p>
+    <p><strong>Total:</strong> ${rupiah(total)}</p>
+    <p style="color:var(--green);margin-top:10px">
+      Status: Pesanan demo berhasil dibuat
+    </p>
+  `;
+
+  cart=[];
+  updateCartCount();
+  showPage("success");
+}
+
+// MENCEGAH INPUT HTML MASUK KE RINGKASAN
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// LOAD WEBSITE
+
+renderStores();
+
+</script>
+</body>
+</html>
